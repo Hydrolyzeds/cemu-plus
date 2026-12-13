@@ -81,6 +81,12 @@ fun GraphicsSettingsScreen(
             initialCheckedState = NativeSettings::getAccurateBarriers,
             onCheckedChanged = NativeSettings::setAccurateBarriers,
         )
+        Toggle(
+            label = tr("Full sync at GX2DrawDone"),
+            description = tr("Makes the emulated CPU wait for the GPU when the game asks for it. Turning it off may improve performance but can cause graphical glitches or freezes"),
+            initialCheckedState = NativeSettings::getFullSyncAtDrawDone,
+            onCheckedChanged = NativeSettings::setFullSyncAtDrawDone,
+        )
         SingleSelection(
             label = tr("Fullscreen scaling"),
             initialChoice = NativeSettings::getFullscreenScaling,

@@ -218,10 +218,7 @@ namespace GX2
 	bool GX2DrawDone()
 	{
 		// optional force full sync (texture readback and occlusion queries)
-		bool forceFullSync = false;
-		if (g_renderer && g_renderer->GetType() == RendererAPI::Vulkan)
-			forceFullSync = true;
-		if (forceFullSync || ActiveSettings::WaitForGX2DrawDoneEnabled())
+		if (ActiveSettings::WaitForGX2DrawDoneEnabled())
 		{
 			GX2ReserveCmdSpace(2);
 			// write PM4 command

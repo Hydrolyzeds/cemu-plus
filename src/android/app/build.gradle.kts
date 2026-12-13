@@ -46,7 +46,7 @@ android {
     compileSdk = 36
     ndkVersion = "29.0.14206865"
     defaultConfig {
-        applicationId = "info.cemu.cemuplus"
+        applicationId = "info.cemu.cemuplus.fast"
         minSdk = 30
         targetSdk = 35
         versionName = getVersionName()
