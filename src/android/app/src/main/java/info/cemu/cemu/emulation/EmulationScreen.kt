@@ -64,6 +64,8 @@ import androidx.lifecycle.viewmodel.MutableCreationExtras
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import info.cemu.cemu.extras.WirelessPadHost
+import info.cemu.cemu.extras.runExtraDevices
 import info.cemu.cemu.R
 import info.cemu.cemu.common.android.display.DisplayUtils
 import info.cemu.cemu.common.settings.GamePadPosition
@@ -164,6 +166,11 @@ fun EmulationScreen(
                 toggleMenu()
             }
         }
+    }
+
+    val context = LocalContext.current
+    LaunchedEffect(isEmulationInitialized) {
+        if (isEmulationInitialized) runExtraDevices(context)
     }
 
     LaunchedEffect(sideMenuState.isExternalScreenRotatedLeft) {
@@ -434,10 +441,11 @@ private fun EmulationSurfaces(
     val currentGamePadPosition = gamePadPosition ?: return
 
     val padDisplay = if (activity != null) rememberPadDisplay(activity) else null
-    val isPadVisibleEffective = sideMenuState.isPadVisible && isEmulationInitialized
+    val isWirelessPad by WirelessPadHost.isStreaming.collectAsState()
+    val isPadVisibleEffective = sideMenuState.isPadVisible && isEmulationInitialized && !isWirelessPad
     // with a second screen the GamePad always goes there, Show PAD is for splitting a single screen
     val usePadPresentation =
-        isEmulationInitialized && sideMenuState.isPadOnExternalDisplay && padDisplay != null
+        isEmulationInitialized && sideMenuState.isPadOnExternalDisplay && padDisplay != null && !isWirelessPad
 
     val mainTouchListener = remember(viewModel) { CanvasOnTouchListener(viewModel::onOverlayAction) }
     val padTouchListener = remember(viewModel) { CanvasOnTouchListener(viewModel::onOverlayAction) }

@@ -68,6 +68,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import info.cemu.cemu.extras.ExtraDevicesActivity
 import info.cemu.cemu.R
 import info.cemu.cemu.common.android.display.SecondScreenControl
 import info.cemu.cemu.common.android.display.SecondScreenPresentation
@@ -577,6 +578,7 @@ private fun GameListToolBarActionsMenu(
     goToAboutCemu: () -> Unit,
 ) {
     var expandMenu by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     @Composable
     fun DropdownMenuItem(onClick: () -> Unit, text: String) {
@@ -613,6 +615,12 @@ private fun GameListToolBarActionsMenu(
         DropdownMenuItem(
             onClick = goToGraphicPacks,
             text = tr("Graphic packs")
+        )
+        DropdownMenuItem(
+            onClick = {
+                context.startActivity(Intent(context, ExtraDevicesActivity::class.java))
+            },
+            text = tr("Wireless GamePad & Wii Remotes")
         )
         DropdownMenuItem(
             onClick = goToTitleManager,

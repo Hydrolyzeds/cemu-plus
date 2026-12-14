@@ -229,6 +229,10 @@ if (ENABLE_DISCORD_RPC)
 	add_compile_definitions(ENABLE_DISCORD_RPC)
 endif()
 
+if (ANDROID)
+	set(SUPPORTS_WIIMOTE ON)
+endif ()
+
 if (ENABLE_HIDAPI)
 	set(SUPPORTS_WIIMOTE ON)
 	add_compile_definitions(HAS_HIDAPI)

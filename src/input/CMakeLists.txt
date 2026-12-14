@@ -90,6 +90,8 @@ endif ()
 
 if(ANDROID)
 	target_sources(CemuInput PRIVATE
+		api/Wiimote/android/AndroidWiimote.cpp
+		api/Wiimote/android/AndroidWiimote.h
 		api/Android/AndroidController.cpp
 		api/Android/AndroidController.h
 		api/Android/AndroidControllerProvider.cpp

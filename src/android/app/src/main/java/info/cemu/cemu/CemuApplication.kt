@@ -3,6 +3,8 @@ package info.cemu.cemu
 import android.app.Application
 import android.app.Activity
 import android.os.Bundle
+import info.cemu.cemu.extras.ExtraDevices
+import info.cemu.cemu.extras.WiimoteBar
 import info.cemu.cemu.common.settings.AppSettingsStore
 import info.cemu.cemu.common.storage.CemuSaveSyncManager
 import info.cemu.cemu.common.storage.CemuDataStorage
@@ -46,6 +48,9 @@ class CemuApplication : Application() {
         initializeTranslations()
 
         initializeCemu()
+
+        WiimoteBar.register()
+        ExtraDevices.initialize(this)
 
         saveDataFiles()
     }

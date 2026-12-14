@@ -9,6 +9,10 @@
 #include "input/api/Wiimote/l2cap/L2CapWiimote.h"
 #endif
 
+#if BOOST_PLAT_ANDROID
+#include "input/api/Wiimote/android/AndroidWiimote.h"
+#endif
+
 #include <numbers>
 #include <queue>
 
@@ -195,6 +199,10 @@ void WiimoteControllerProvider::FindDevices()
 #ifdef HAS_BLUEZ
 	const auto& l2capDevices = L2CapWiimote::get_devices();
 	std::ranges::move(l2capDevices, std::back_inserter(devices));
+#endif
+#if BOOST_PLAT_ANDROID
+	const auto& androidDevices = AndroidWiimote::get_devices();
+	std::ranges::copy(androidDevices, std::back_inserter(devices));
 #endif
 	std::scoped_lock lock(m_connectedDeviceMutex);
 	m_connectedDevices = std::move(devices);
